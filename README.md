@@ -1,0 +1,1 @@
+This repository is used for keeping track with my progress for Data Engineering Zoomcamp ( https://github.com/DataTalksClub/data-engineering-zoomcamp ) and for uploading the homeworks and the final project of this course. 
