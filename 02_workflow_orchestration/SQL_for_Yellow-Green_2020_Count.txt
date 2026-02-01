@@ -1,0 +1,3 @@
+SELECT COUNT (*) FROM `terraform-484617.ny_taxi.green_tripdata` WHERE IMESTAMP_TRUNC(lpep_pickup_datetime, YEAR) = TIMESTAMP("2020") 
+
+SELECT COUNT(*) FROM `terraform-484617.ny_taxi.yellow_tripdata` WHERE TIMESTAMP_TRUNC(tpep_pickup_datetime, YEAR) = TIMESTAMP("2020") 
