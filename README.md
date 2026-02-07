@@ -45,6 +45,36 @@ Terraform
 -- Q7 terraform init, terraform apply -auto-approve, terraform destroy
 
 
-		
+
+
+Homework2 - FEB 7
+-- Question 1. Counting records
+SELECT COUNT(*)  FROM `terraform-484617.HW_03.yellow_taxies`
+
+Question 2. Data read estimation
+SELECT COUNT(*)  FROM `terraform-484617.HW_03.yellow_taxies`  -> 0B 
+SELECT COUNT(*)  FROM `terraform-484617.HW_03.materialized_yellow_taxi ` -> 155.12MB
+
+Question 3. Understanding columnar storage
+SELECT PULocationID FROM `terraform-484617.HW_03.materialized_yellow_taxi` -> 155.12 MB
+SELECT PULocationID, DOLocationID FROM `terraform-484617.HW_03.materialized_yellow_taxi` -> 310.24 MB
+
+Question 4. Counting zero fare trips
+SELECT COUNT(*) FROM `terraform-484617.HW_03.materialized_yellow_taxi` WHERE fare_amount = 0 -> 8333
+
+Question 5. Partitioning and clustering -> Partition by tpep_dropoff_datetime and Cluster on VendorID
+
+
+Question 6. Partition benefits
+creating the partitioned table 
+CREATE TABLE `terraform-484617.HW_03.partitioned_yellow_taxis`
+PARTITION BY DATE(tpep_dropoff_datetime)
+AS
+SELECT *
+FROM `terraform-484617.HW_03.yellow_taxies`
+
+SELECT DISTINCT VendorID FROM `terraform-484617.HW_03.materialized_yellow_taxi` WHERE tpep_dropoff_datetime BETWEEN '2024-03-01' AND '2024-03-15' -> 310.24 MB 
+SELECT DISTINCT VendorID FROM `terraform-484617.HW_03.partitioned_yellow_taxis` WHERE tpep_dropoff_datetime BETWEEN '2024-03-01' AND '2024-03-15' -> 26.84 MB 
+
 		
 	
